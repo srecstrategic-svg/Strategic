@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block content %}
+<div style="padding: 40px 5%;">
+    <h1 style="color: var(--gold);">لوحة تحكم النظام (Super Admin)</h1>
+
+    <div class="card">
+        <h3>إدارة البروكرز (الوسطاء)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>اسم المستخدم</th>
+                    <th>الحالة</th>
+                    <th>الإجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in brokers %}
+                <tr>
+                    <td>{{ b.username }}</td>
+                    <td>{{ "✅ معتمد" if b.is_approved else "⏳ قيد الانتظار" }}</td>
+                    <td>
+                        {% if not b.is_approved %}
+                        <a href="{{ url_for('approve_broker', id=b.id) }}" class="btn-strategic">تفعيل الحساب</a> {% else %}
+                        <span style="color: green;">نشط</span> {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

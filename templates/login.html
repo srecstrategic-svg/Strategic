@@ -1,0 +1,12 @@
+{% extends "base.html" %} {% block content %}
+<div style="display: flex; justify-content: center; padding: 100px 0;">
+    <div class="card" style="width: 350px; text-align: center;">
+        <h2 style="color: var(--gold);">تسجيل الدخول</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="اسم المستخدم" required>
+            <input type="password" name="password" placeholder="كلمة المرور" required>
+            <button type="submit" class="btn-strategic" style="width: 100%; margin-top: 10px;">دخول</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

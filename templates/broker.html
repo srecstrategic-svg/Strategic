@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block content %}
+<div style="padding: 40px 5%;">
+    <h1>لوحة إدارة أعمالك | {{ current_user.username }}</h1>
+
+    {% if not current_user.is_approved %}
+    <div class="card" style="border-right: 5px solid #ff4444;">
+        <h3 style="color: #ff4444;">حسابك قيد المراجعة</h3>
+        <p>يجب على الأدمن تفعيل حسابك أولاً لتتمكن من إضافة العقارات.</p>
+    </div>
+    {% else %}
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+        <div class="card">
+            <h3 style="color: var(--gold);">إضافة عقار جديد</h3>
+            <form action="/add_property" method="POST">
+                <input type="text" name="title" placeholder="اسم العقار" required>
+                <input type="number" name="price" placeholder="السعر" required>
+                <input type="text" name="location" placeholder="الموقع" required>
+                <button type="submit" class="btn-strategic" style="width: 100%;">نشر الآن</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>عقاراتك الحالية</h3>
+            {% for p in properties %}
+            <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding: 10px 0;">
+                <strong>{{ p.title }}</strong> - {{ p.price }} ج.م
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
